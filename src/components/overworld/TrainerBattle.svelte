@@ -1,6 +1,6 @@
 <script lang="ts">
   import { buildTrainerTeam } from '#/game/battle/team-builder.ts';
-  import { getRouteData } from '#/game/overworld/location.ts';
+  import { getAvailableTrainers } from '#/game/overworld/location.ts';
   import type { Player } from '#/types/player.ts';
   import type { Team } from '#/types/pokemon.ts';
 
@@ -14,7 +14,7 @@
 
   let { player, disabled = false, onBattle }: Props = $props();
 
-  let trainers = $derived(getRouteData(player.location).trainers.filter(t => t.section === player.section));
+  let trainers = $derived(getAvailableTrainers(player.location, player.section, player.gameFlags));
 
   function start() {
     onBattle(buildTrainerTeam(trainers[Math.floor(Math.random() * trainers.length)]));
