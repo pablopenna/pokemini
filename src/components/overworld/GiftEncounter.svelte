@@ -1,6 +1,7 @@
 <script lang="ts">
   import { buildLeveledPokemon } from '#/game/battle/team-builder.ts';
   import { getEncounters } from '#/game/overworld/location.ts';
+  import { Location } from '#/types/overworld/location.ts';
   import { MAX_TEAM_SIZE } from '#/types/player.ts';
   import type { Player } from '#/types/player.ts';
   import type { RouteEncounter } from '#/types/overworld/route-encounter.ts';
@@ -20,6 +21,7 @@
     player.claimedGifts.push(player.location);
     dialog?.close();
     player.team.push(await buildLeveledPokemon(gift.species, gift.minLevel ?? 1));
+    if (player.location === Location.PalletTown) player.gameFlags.hasStarter = true;
   }
 </script>
 

@@ -23,6 +23,7 @@
     location: Location.PalletTown,
     section: getRouteData(Location.PalletTown).sections[0],
     gameFlags: {
+      hasStarter: false,
       canSurf: false,
       hasOldRod: false,
       hasGoodRod: false,

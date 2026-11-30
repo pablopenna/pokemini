@@ -1,4 +1,5 @@
 export type GameFlags = {
+  hasStarter: boolean;
   canSurf: boolean;
   hasOldRod: boolean;
   hasGoodRod: boolean;
